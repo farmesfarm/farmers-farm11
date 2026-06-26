@@ -62,7 +62,7 @@ async function main() {
 
   // Create admin user
   const hashedPassword = await bcrypt.hash(process.env.ADMIN_PASSWORD || 'Admin@123456', 12)
-  
+
   const admin = await prisma.user.upsert({
     where: { email: process.env.ADMIN_EMAIL || 'admin@farmersfarm.com' },
     update: {},
@@ -112,7 +112,7 @@ async function main() {
   for (const prod of products) {
     const categoryId = categoryMap[prod.categorySlug]
     if (!categoryId) continue
-    
+
     const { categorySlug, ...productData } = prod
     await prisma.product.upsert({
       where: { slug: prod.slug },
@@ -165,7 +165,7 @@ async function main() {
     update: {},
     create: {
       code: 'ORGANIC20',
-      description: '20% off on organic products',
+      description: '50% off on organic products',
       type: 'PERCENT',
       value: 20,
       minOrder: 300,
