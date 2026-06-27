@@ -65,12 +65,13 @@ export function ProductCard(props: ProductCardProps) {
       animate={{ opacity: 1, y: 0 }}
       whileHover={{ y: -4 }}
       transition={{ duration: 0.3 }}
-      className="product-card relative"
+      className="product-card relative group"
     >
-      <Link href={`/product/${slug}`} className="block">
+      <div className="block h-full flex flex-col">
         {/* Image */}
         <div className="relative aspect-square overflow-hidden bg-farm-bg">
-          <Image
+          <Link href={`/product/${slug}`} className="absolute inset-0 z-0">
+            <Image
             src={imgError ? 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=400' : (image || 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=400')}
             alt={name}
             fill
@@ -78,9 +79,10 @@ export function ProductCard(props: ProductCardProps) {
             onError={() => setImgError(true)}
             sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
           />
+          </Link>
 
           {/* Badges */}
-          <div className="absolute top-2 left-2 flex flex-col gap-1.5">
+          <div className="absolute top-2 left-2 flex flex-col gap-1.5 pointer-events-none z-10">
             {discountPercent > 0 && (
               <span className="badge-discount">{discountPercent}% OFF</span>
             )}
@@ -108,7 +110,7 @@ export function ProductCard(props: ProductCardProps) {
           )}
 
           {/* Action Buttons */}
-          <div className="absolute bottom-2 right-2 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-2 group-hover:translate-x-0">
+          <div className="absolute bottom-2 right-2 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-x-2 group-hover:translate-x-0 z-20">
             <button
               onClick={handleWishlist}
               className={`w-8 h-8 rounded-full shadow-md flex items-center justify-center transition-all ${
@@ -130,11 +132,13 @@ export function ProductCard(props: ProductCardProps) {
         </div>
 
         {/* Content */}
-        <div className="p-4">
+        <div className="p-4 flex-1 flex flex-col relative z-10">
           <p className="text-xs text-primary-500 font-semibold uppercase tracking-wide mb-1">{category}</p>
-          <h3 className="font-display font-semibold text-farm-dark text-sm leading-tight mb-2 line-clamp-2">
-            {name}
-          </h3>
+          <Link href={`/product/${slug}`} className="hover:text-primary-600 transition-colors">
+            <h3 className="font-display font-semibold text-farm-dark text-sm leading-tight mb-2 line-clamp-2">
+              {name}
+            </h3>
+          </Link>
 
           {/* Weight */}
           {weight && (
@@ -180,7 +184,7 @@ export function ProductCard(props: ProductCardProps) {
             {stock === 0 ? 'Out of Stock' : 'Add to Cart'}
           </button>
         </div>
-      </Link>
+      </div>
     </motion.div>
   )
 }

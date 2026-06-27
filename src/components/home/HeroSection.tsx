@@ -8,42 +8,16 @@ import { ChevronLeft, ChevronRight, ShoppingBag, ArrowRight, Leaf, Star } from '
 const slides = [
   {
     id: 1,
-    badge: '🌿 100% Organic',
-    title: 'Farm-Fresh\nVegetables',
-    subtitle: 'Delivered to your doorstep',
-    description: 'Handpicked daily from our certified organic farms. No pesticides, no preservatives — just pure nature.',
-    cta: 'Shop Vegetables',
-    ctaHref: '/shop?category=vegetables',
-    bg: 'from-[#1B4332] via-[#2D6A4F] to-[#40916C]',
-    image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=800&q=80',
-    accent: '#95D5B2',
-    stats: [{ value: '500+', label: 'Products' }, { value: '4.9★', label: 'Rating' }, { value: '24h', label: 'Delivery' }],
-  },
-  {
-    id: 2,
-    badge: '🍎 Season Special',
-    title: 'Premium\nFresh Fruits',
-    subtitle: 'Straight from the orchard',
-    description: 'Alphonso mangoes, Kashmir apples, tropical fruits — sweetness guaranteed or money back.',
-    cta: 'Shop Fruits',
-    ctaHref: '/shop?category=fruits',
-    bg: 'from-[#7B2D00] via-[#C1440E] to-[#F4845F]',
-    image: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=800&q=80',
-    accent: '#FFDDD2',
-    stats: [{ value: '50+', label: 'Varieties' }, { value: 'Daily', label: 'Fresh Stock' }, { value: 'Free', label: 'Above ₹500' }],
-  },
-  {
-    id: 3,
-    badge: '⭐ Best Sellers',
-    title: 'Pure Dairy\n& Spices',
-    subtitle: 'Traditional flavors, modern quality',
-    description: 'Farm-made paneer, desi ghee, and premium spices. Taste the difference of authentic quality.',
-    cta: 'Explore Now',
+    badge: '🌿 Premium Quality',
+    title: '7 AM\nGud Chai',
+    subtitle: 'Authentic taste without the hassle',
+    description: 'No Boiling. No Sugar. Simply add hot milk, and enjoy authentic Gud Chai ready in 10 Seconds.',
+    cta: 'Shop Now',
     ctaHref: '/shop',
     bg: 'from-[#2c1654] via-[#3d2068] to-[#6B46C1]',
-    image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=800&q=80',
+    image: '/gud-chai.jpg',
     accent: '#D6BCFA',
-    stats: [{ value: '100%', label: 'Pure' }, { value: 'No', label: 'Additives' }, { value: '₹0', label: 'Min ₹500' }],
+    stats: [{ value: '100%', label: 'Natural Gud' }, { value: '10s', label: 'Preparation Time' }, { value: 'No', label: 'Refined Sugar' }],
   },
 ]
 
@@ -160,35 +134,9 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Navigation arrows */}
-      <button
-        onClick={prev}
-        className="absolute left-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/20 backdrop-blur hover:bg-white/30 text-white flex items-center justify-center transition-all border border-white/30 z-10"
-        aria-label="Previous slide"
-      >
-        <ChevronLeft className="w-5 h-5" />
-      </button>
-      <button
-        onClick={next}
-        className="absolute right-4 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/20 backdrop-blur hover:bg-white/30 text-white flex items-center justify-center transition-all border border-white/30 z-10"
-        aria-label="Next slide"
-      >
-        <ChevronRight className="w-5 h-5" />
-      </button>
+      {/* Navigation arrows (Removed for single slide) */}
 
-      {/* Dots */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 z-10">
-        {slides.map((_, i) => (
-          <button
-            key={i}
-            onClick={() => { setCurrent(i); setAutoPlay(false) }}
-            className={`h-2 rounded-full transition-all duration-300 ${
-              i === current ? 'w-8 bg-white' : 'w-2 bg-white/40'
-            }`}
-            aria-label={`Slide ${i + 1}`}
-          />
-        ))}
-      </div>
+      {/* Dots (Removed for single slide) */}
 
       {/* Floating leaves decoration */}
       <motion.div

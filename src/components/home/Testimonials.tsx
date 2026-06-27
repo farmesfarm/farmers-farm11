@@ -5,11 +5,11 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Star, ChevronLeft, ChevronRight, Quote } from 'lucide-react'
 
 const testimonials = [
-  { id: 1, name: 'Priya Sharma', location: 'Mumbai', avatar: 'PS', rating: 5, review: 'Absolutely love the quality! The vegetables are so fresh, I can actually taste the difference. The Alphonso mangoes were out of this world. Delivery was right on time!', product: 'Alphonso Mangoes', date: '2 days ago' },
-  { id: 2, name: 'Rajesh Kumar', location: 'Pune', avatar: 'RK', rating: 5, review: 'Been ordering from Farmers Farm for 3 months now. The paneer and ghee are exceptional quality — much better than what you get in supermarkets. Great for a health-conscious family!', product: 'Pure Desi Ghee', date: '1 week ago' },
-  { id: 3, name: 'Anita Patel', location: 'Delhi', avatar: 'AP', rating: 4, review: 'The organic honey is pure gold! I\'ve tried many brands but this wild forest honey is genuinely different — rich, aromatic, and not too sweet. Will be ordering monthly.', product: 'Wild Forest Honey', date: '3 days ago' },
-  { id: 4, name: 'Mohammed Ali', location: 'Bangalore', avatar: 'MA', rating: 5, review: 'Superb basmati rice! Made biryani with it and my entire family was impressed. Grains are long, aromatic, and cook perfectly. The packaging was secure and arrived fresh.', product: 'Basmati Rice Premium', date: '5 days ago' },
-  { id: 5, name: 'Sneha Iyer', location: 'Chennai', avatar: 'SI', rating: 5, review: 'The cold-pressed coconut oil is fantastic! Pure white color, no smell, great for cooking and hair care. Customer support was very helpful when I had a query. 10/10!', product: 'Cold Pressed Coconut Oil', date: '1 day ago' },
+  { id: 1, name: 'Priya Sharma', location: 'Mumbai', avatar: 'PS', rating: 5, review: 'Absolutely love the quality! It literally takes 10 seconds to make the perfect cup of chai. No more hassle of boiling or adding sugar. Highly recommend!', product: '7 AM Premium Gud Chai', date: '2 days ago' },
+  { id: 2, name: 'Rajesh Kumar', location: 'Pune', avatar: 'RK', rating: 5, review: 'Been ordering from Farmer Farms for 3 months now. The Gud Chai is exceptional quality — much better than regular tea. Great for a health-conscious family since there is no refined sugar!', product: '7 AM Premium Gud Chai', date: '1 week ago' },
+  { id: 3, name: 'Anita Patel', location: 'Delhi', avatar: 'AP', rating: 4, review: 'The taste is pure gold! I\'ve tried many brands but this Gud Chai is genuinely different — rich, aromatic, and the sweetness from jaggery is just perfect. Will be ordering monthly.', product: '7 AM Premium Gud Chai', date: '3 days ago' },
+  { id: 4, name: 'Mohammed Ali', location: 'Bangalore', avatar: 'MA', rating: 5, review: 'Superb chai! Made it for my guests and my entire family was impressed. The aroma is amazing and it saves so much time in the morning.', product: '7 AM Premium Gud Chai', date: '5 days ago' },
+  { id: 5, name: 'Sneha Iyer', location: 'Chennai', avatar: 'SI', rating: 5, review: 'This Gud Chai is fantastic! Authentic taste, great packaging, and very easy to prepare. Customer support was very helpful when I had a query. 10/10!', product: '7 AM Premium Gud Chai', date: '1 day ago' },
 ]
 
 export function Testimonials() {
@@ -32,7 +32,7 @@ export function Testimonials() {
         <div className="section-header">
           <span className="section-badge">⭐ Customer Love</span>
           <h2 className="section-title">What Our Customers Say</h2>
-          <p className="section-subtitle">Real reviews from real customers who trust Farmers Farm for their daily needs</p>
+          <p className="section-subtitle">Real reviews from our happy customers who love the taste of our authentic Gud Chai</p>
         </div>
 
         {/* Stats */}

@@ -1,14 +1,11 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { Leaf, Facebook, Instagram, Twitter, Youtube, Phone, Mail, MapPin } from 'lucide-react'
 
 const footerLinks = {
   shop: [
-    { label: 'Vegetables', href: '/shop?category=vegetables' },
-    { label: 'Fruits', href: '/shop?category=fruits' },
-    { label: 'Grains & Pulses', href: '/shop?category=grains-pulses' },
-    { label: 'Dairy Products', href: '/shop?category=dairy' },
-    { label: 'Spices', href: '/shop?category=spices' },
-    { label: 'Organic Products', href: '/shop?category=organic' },
+    { label: 'Beverages', href: '/shop?category=beverages' },
+    { label: 'All Products', href: '/shop' },
   ],
   account: [
     { label: 'My Account', href: '/dashboard' },
@@ -36,12 +33,12 @@ export function Footer() {
           {/* Brand */}
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-2.5 mb-5 group">
-              <div className="w-11 h-11 bg-white/10 backdrop-blur rounded-xl flex items-center justify-center border border-white/20">
-                <Leaf className="w-6 h-6 text-farm-light-green" />
+              <div className="relative w-11 h-11 bg-white/10 backdrop-blur rounded-xl flex items-center justify-center border border-white/20 overflow-hidden">
+                <Image src="/logo.jpg" alt="Farmer Farms Logo" fill className="object-cover" />
               </div>
               <div>
-                <div className="text-xl font-display font-bold">Farmers Farm</div>
-                <div className="text-xs text-farm-pale-green">Fresh • Organic • Pure</div>
+                <div className="text-xl font-display font-bold">Farmer Farms</div>
+                <div className="text-xs text-farm-pale-green">Natural • Healthy • Trusted</div>
               </div>
             </Link>
             <p className="text-gray-400 text-sm leading-relaxed mb-6 max-w-xs">

@@ -17,7 +17,6 @@ import { useTheme } from 'next-themes'
 const navLinks = [
   { href: '/', label: 'Home' },
   { href: '/shop', label: 'Shop' },
-  { href: '/shop?category=organic', label: 'Organic' },
   { href: '/about', label: 'About' },
   { href: '/contact', label: 'Contact' },
 ]
@@ -32,10 +31,15 @@ export function Navbar() {
   const router = useRouter()
   const { data: session } = useSession()
   const { theme, setTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
   const itemCount = useCartStore((s) => s.getItemCount())
   const wishlistCount = useWishlistStore((s) => s.items.length)
   const setCartOpen = useCartStore((s) => s.setCartOpen)
   const searchRef = useRef<HTMLInputElement>(null)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     const handleScroll = () => setIsScrolled(window.scrollY > 10)
@@ -74,15 +78,20 @@ export function Navbar() {
           <div className="flex items-center justify-between h-16 md:h-20">
             {/* Logo */}
             <Link href="/" className="flex items-center gap-2.5 group">
-              <div className="w-9 h-9 md:w-11 md:h-11 bg-gradient-to-br from-primary-500 to-farm-dark rounded-xl flex items-center justify-center shadow-farm group-hover:scale-105 transition-transform">
-                <Leaf className="w-5 h-5 md:w-6 md:h-6 text-white" strokeWidth={2.5} />
+              <div className="relative w-12 h-12 md:w-16 md:h-16 flex-shrink-0 group-hover:scale-105 transition-transform">
+                <Image
+                  src="/logo.jpg"
+                  alt="Farmer Farms Logo"
+                  fill
+                  className="object-contain"
+                />
               </div>
               <div>
                 <div className="text-base md:text-lg font-display font-bold text-farm-dark leading-tight">
-                  Farmers Farm
+                  Farmer Farms
                 </div>
                 <div className="text-[10px] text-primary-500 font-medium hidden md:block leading-none">
-                  Fresh • Organic • Pure
+                  Natural • Healthy • Trusted
                 </div>
               </div>
             </Link>
@@ -116,13 +125,17 @@ export function Navbar() {
               </button>
 
               {/* Theme Toggle */}
-              <button
-                onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
-                className="p-2 rounded-xl text-gray-600 hover:text-primary-600 hover:bg-primary-50 transition-all hidden md:flex"
-                aria-label="Toggle theme"
-              >
-                {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
-              </button>
+              {mounted ? (
+                <button
+                  onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+                  className="p-2 rounded-xl text-gray-600 hover:text-primary-600 hover:bg-primary-50 transition-all flex"
+                  aria-label="Toggle theme"
+                >
+                  {theme === 'dark' ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+                </button>
+              ) : (
+                <div className="p-2 rounded-xl text-gray-600 flex w-9 h-9" />
+              )}
 
               {/* Wishlist */}
               <Link
@@ -307,7 +320,7 @@ export function Navbar() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search for vegetables, fruits, spices..."
+                  placeholder="Search for chai, tea..."
                   className="flex-1 text-lg outline-none text-gray-800 placeholder-gray-400 bg-transparent"
                 />
                 <button type="button" onClick={() => setSearchOpen(false)} className="p-1 rounded-lg hover:bg-gray-100">
@@ -317,7 +330,7 @@ export function Navbar() {
               <div className="px-4 pb-4 text-sm text-muted-foreground">
                 <p className="font-medium mb-2">Popular searches:</p>
                 <div className="flex flex-wrap gap-2">
-                  {['Tomatoes', 'Alphonso Mangoes', 'Basmati Rice', 'Paneer', 'Turmeric', 'Organic Honey'].map(term => (
+                  {['Gud Chai', 'Premium Chai', 'Tea'].map(term => (
                     <button
                       key={term}
                       onClick={() => { setSearchQuery(term); router.push(`/shop?search=${encodeURIComponent(term)}`); setSearchOpen(false) }}

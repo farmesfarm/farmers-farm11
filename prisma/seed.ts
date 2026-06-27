@@ -4,61 +4,45 @@ import bcrypt from 'bcryptjs'
 const prisma = new PrismaClient()
 
 const categories = [
-  { name: 'Vegetables', slug: 'vegetables', icon: '🥦', description: 'Fresh farm vegetables harvested daily', image: 'https://images.unsplash.com/photo-1540420773420-3366772f4999?w=400' },
-  { name: 'Fruits', slug: 'fruits', icon: '🍎', description: 'Sweet and juicy seasonal fruits', image: 'https://images.unsplash.com/photo-1610832958506-aa56368176cf?w=400' },
-  { name: 'Grains & Pulses', slug: 'grains-pulses', icon: '🌾', description: 'Wholesome grains, lentils and legumes', image: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400' },
-  { name: 'Dairy Products', slug: 'dairy', icon: '🥛', description: 'Fresh milk, paneer, curd and ghee', image: 'https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=400' },
-  { name: 'Spices', slug: 'spices', icon: '🌶️', description: 'Pure and aromatic Indian spices', image: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400' },
-  { name: 'Oils', slug: 'oils', icon: '🫙', description: 'Cold-pressed and refined cooking oils', image: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400' },
-  { name: 'Organic Products', slug: 'organic', icon: '🌿', description: 'Certified organic and chemical-free products', image: 'https://images.unsplash.com/photo-1566385101042-1a0aa0c1268c?w=400' },
-  { name: 'Grocery', slug: 'grocery', icon: '🛒', description: 'Daily essentials and grocery items', image: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=400' },
+  { name: 'Beverages', slug: 'beverages', icon: '☕', description: 'Premium teas, coffees and beverages', image: '/gud-chai.jpg' },
 ]
 
 const products = [
-  // Vegetables
-  { name: 'Fresh Farm Tomatoes', slug: 'fresh-farm-tomatoes', categorySlug: 'vegetables', price: 80, discountPrice: 65, stock: 200, weight: 1, unit: 'kg', description: 'Juicy, ripe tomatoes freshly picked from our farm. Rich in lycopene and perfect for curries, salads and chutneys.', thumbnailImage: 'https://images.unsplash.com/photo-1561136594-7f68813d8aly?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1592924357228-91a4daadcfea?w=600', 'https://images.unsplash.com/photo-1546094096-0df4bcabd337?w=600']), isFeatured: true, isBestSeller: true, rating: 4.5, reviewCount: 128, soldCount: 500 },
-  { name: 'Organic Baby Spinach', slug: 'organic-baby-spinach', categorySlug: 'vegetables', price: 60, discountPrice: 50, stock: 150, weight: 500, unit: 'g', description: 'Tender baby spinach leaves, organically grown without any pesticides. Rich in iron, vitamins and minerals.', thumbnailImage: 'https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1576045057995-568f588f82fb?w=600']), isOrganic: true, isFeatured: true, rating: 4.7, reviewCount: 89, soldCount: 300 },
-  { name: 'Green Capsicum', slug: 'green-capsicum', categorySlug: 'vegetables', price: 70, discountPrice: 58, stock: 120, weight: 500, unit: 'g', description: 'Crispy and fresh green capsicum, great for stir fry, pizza toppings and salads.', thumbnailImage: 'https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?w=600']), isNewArrival: true, rating: 4.3, reviewCount: 45, soldCount: 200 },
-  { name: 'Farm Fresh Potatoes', slug: 'farm-fresh-potatoes', categorySlug: 'vegetables', price: 40, discountPrice: 32, stock: 500, weight: 1, unit: 'kg', description: 'Freshly harvested potatoes, perfect for all Indian cooking. Clean and grade sorted.', thumbnailImage: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=600']), isBestSeller: true, rating: 4.4, reviewCount: 210, soldCount: 800 },
-  { name: 'Broccoli Crown', slug: 'broccoli-crown', categorySlug: 'vegetables', price: 120, discountPrice: 95, stock: 80, weight: 500, unit: 'g', description: 'Premium broccoli crown packed with vitamins C and K. Perfect for healthy stir fries and soups.', thumbnailImage: 'https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?w=600']), isSeasonal: true, rating: 4.6, reviewCount: 67, soldCount: 150 },
-
-  // Fruits
-  { name: 'Alphonso Mangoes', slug: 'alphonso-mangoes', categorySlug: 'fruits', price: 350, discountPrice: 299, stock: 100, weight: 1, unit: 'kg', description: 'The king of mangoes! Premium Alphonso mangoes from Ratnagiri, naturally ripened, sweet and aromatic.', thumbnailImage: 'https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?w=600', 'https://images.unsplash.com/photo-1605027990121-cbae9e0642df?w=600']), isFeatured: true, isSeasonal: true, isBestSeller: true, rating: 4.9, reviewCount: 345, soldCount: 1200 },
-  { name: 'Organic Bananas', slug: 'organic-bananas', categorySlug: 'fruits', price: 60, discountPrice: 48, stock: 300, weight: 1, unit: 'dozen', description: 'Sweet and ripe organic bananas. High in potassium and natural energy. Perfect breakfast fruit.', thumbnailImage: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=600']), isOrganic: true, isBestSeller: true, rating: 4.6, reviewCount: 189, soldCount: 900 },
-  { name: 'Red Apples (Kashmir)', slug: 'red-apples-kashmir', categorySlug: 'fruits', price: 240, discountPrice: 199, stock: 120, weight: 1, unit: 'kg', description: 'Premium Kashmir red apples, crisp and sweet. Individually waxed for freshness.', thumbnailImage: 'https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1567306226416-28f0efdc88ce?w=600']), isFeatured: true, rating: 4.7, reviewCount: 156, soldCount: 600 },
-  { name: 'Fresh Pomegranate', slug: 'fresh-pomegranate', categorySlug: 'fruits', price: 180, discountPrice: 150, stock: 80, weight: 1, unit: 'kg', description: 'Juicy pomegranates bursting with antioxidants. Great for juices and salads.', thumbnailImage: 'https://images.unsplash.com/photo-1615485500834-bc10199bc727?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1615485500834-bc10199bc727?w=600']), isNewArrival: true, rating: 4.5, reviewCount: 78, soldCount: 250 },
-
-  // Grains & Pulses
-  { name: 'Basmati Rice (Premium)', slug: 'basmati-rice-premium', categorySlug: 'grains-pulses', price: 220, discountPrice: 185, stock: 200, weight: 5, unit: 'kg', description: 'Aged premium basmati rice with long, aromatic grains. Perfect for biryani, pulao and special occasions.', thumbnailImage: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1586201375761-83865001e31c?w=600']), isFeatured: true, isBestSeller: true, rating: 4.8, reviewCount: 412, soldCount: 1500 },
-  { name: 'Masoor Dal (Red Lentils)', slug: 'masoor-dal', categorySlug: 'grains-pulses', price: 130, discountPrice: 110, stock: 300, weight: 1, unit: 'kg', description: 'Wholesome red lentils, rich in protein and fibre. Quick cooking and highly nutritious.', thumbnailImage: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600']), isBestSeller: true, rating: 4.5, reviewCount: 234, soldCount: 800 },
-  { name: 'Moong Dal (Split Yellow)', slug: 'moong-dal-split', categorySlug: 'grains-pulses', price: 140, discountPrice: 118, stock: 250, weight: 1, unit: 'kg', description: 'Easily digestible split moong dal. High in protein, perfect for khichdi and soups.', thumbnailImage: 'https://images.unsplash.com/photo-1599677946289-53ad0068ab82?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1599677946289-53ad0068ab82?w=600']), rating: 4.4, reviewCount: 167, soldCount: 500 },
-  { name: 'Whole Wheat Atta', slug: 'whole-wheat-atta', categorySlug: 'grains-pulses', price: 85, discountPrice: 72, stock: 400, weight: 5, unit: 'kg', description: 'Stone-ground whole wheat atta, retains natural bran and germ. Makes soft rotis and breads.', thumbnailImage: 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=600']), isBestSeller: true, rating: 4.6, reviewCount: 289, soldCount: 1100 },
-
-  // Dairy
-  { name: 'Farm Fresh Paneer', slug: 'farm-fresh-paneer', categorySlug: 'dairy', price: 120, discountPrice: 100, stock: 100, weight: 200, unit: 'g', description: 'Soft and fresh paneer made from pure cow milk on our farm daily. Ideal for all Indian dishes.', thumbnailImage: 'https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1628088062854-d1870b4553da?w=600']), isFeatured: true, isBestSeller: true, rating: 4.7, reviewCount: 198, soldCount: 700 },
-  { name: 'Pure Desi Ghee', slug: 'pure-desi-ghee', categorySlug: 'dairy', price: 580, discountPrice: 499, stock: 80, weight: 500, unit: 'g', description: 'Traditional bilona method desi cow ghee. Pure, aromatic and nutrient-rich. No additives.', thumbnailImage: 'https://images.unsplash.com/photo-1550583724-b2692b85b150?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1550583724-b2692b85b150?w=600']), isFeatured: true, isOrganic: true, rating: 4.9, reviewCount: 312, soldCount: 600 },
-  { name: 'Fresh Curd (Dahi)', slug: 'fresh-curd-dahi', categorySlug: 'dairy', price: 60, discountPrice: 50, stock: 150, weight: 500, unit: 'g', description: 'Thick, creamy homestyle curd made from full-fat cow milk. Rich in probiotics.', thumbnailImage: 'https://images.unsplash.com/photo-1571212515416-fef01fc43637?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1571212515416-fef01fc43637?w=600']), isBestSeller: true, rating: 4.5, reviewCount: 145, soldCount: 400 },
-
-  // Spices
-  { name: 'Turmeric Powder (Haldi)', slug: 'turmeric-powder', categorySlug: 'spices', price: 120, discountPrice: 95, stock: 200, weight: 200, unit: 'g', description: 'Premium Erode turmeric with high curcumin content. Vibrant color, strong aroma and medicinal properties.', thumbnailImage: 'https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1615485290382-441e4d049cb5?w=600']), isFeatured: true, rating: 4.7, reviewCount: 267, soldCount: 900 },
-  { name: 'Red Chilli Powder', slug: 'red-chilli-powder', categorySlug: 'spices', price: 110, discountPrice: 89, stock: 180, weight: 200, unit: 'g', description: 'Hot and aromatic Kashmiri red chilli powder. Deep red color, moderate heat. Perfect for curries.', thumbnailImage: 'https://images.unsplash.com/photo-1548043487-33f99b7c8de1?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1548043487-33f99b7c8de1?w=600']), isBestSeller: true, rating: 4.6, reviewCount: 189, soldCount: 700 },
-  { name: 'Garam Masala Blend', slug: 'garam-masala-blend', categorySlug: 'spices', price: 150, discountPrice: 125, stock: 150, weight: 100, unit: 'g', description: 'Authentic blend of 12 whole spices including cardamom, cloves, cinnamon and black pepper. Freshly ground.', thumbnailImage: 'https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1596040033229-a9821ebd058d?w=600']), isFeatured: true, rating: 4.8, reviewCount: 234, soldCount: 600 },
-
-  // Oils
-  { name: 'Cold Pressed Coconut Oil', slug: 'cold-pressed-coconut-oil', categorySlug: 'oils', price: 450, discountPrice: 380, stock: 100, weight: 1, unit: 'L', description: 'Virgin cold-pressed coconut oil, unrefined and unprocessed. Retains all natural nutrients and coconut aroma.', thumbnailImage: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600']), isFeatured: true, isOrganic: true, rating: 4.8, reviewCount: 198, soldCount: 400 },
-  { name: 'Groundnut Oil (Cold Pressed)', slug: 'groundnut-oil-cold-pressed', categorySlug: 'oils', price: 280, discountPrice: 240, stock: 150, weight: 1, unit: 'L', description: 'Traditional wood-pressed peanut oil. High smoke point, rich nutty flavor perfect for Indian cooking.', thumbnailImage: 'https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1474979266404-7eaacbcd87c5?w=600']), isBestSeller: true, rating: 4.6, reviewCount: 156, soldCount: 500 },
-
-  // Organic
-  { name: 'Organic Honey (Wild Forest)', slug: 'organic-honey-wild-forest', categorySlug: 'organic', price: 450, discountPrice: 380, stock: 80, weight: 500, unit: 'g', description: 'Raw, unprocessed wild forest honey collected by tribal beekeepers. No added sugar or preservatives.', thumbnailImage: 'https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1587049352846-4a222e784d38?w=600']), isFeatured: true, isOrganic: true, isBestSeller: true, rating: 4.9, reviewCount: 423, soldCount: 800 },
-  { name: 'Organic Black Pepper', slug: 'organic-black-pepper', categorySlug: 'organic', price: 280, discountPrice: 240, stock: 100, weight: 100, unit: 'g', description: 'Certified organic black peppercorns from Kerala. Piperine-rich, intense flavor. Freshly ground for maximum aroma.', thumbnailImage: 'https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600']), isOrganic: true, isNewArrival: true, rating: 4.7, reviewCount: 89, soldCount: 200 },
-
-  // Grocery
-  { name: 'Rock Salt (Sendha Namak)', slug: 'rock-salt-sendha-namak', categorySlug: 'grocery', price: 80, discountPrice: 65, stock: 300, weight: 1, unit: 'kg', description: 'Pure Himalayan pink rock salt, naturally mineral rich. Unrefined and chemical free.', thumbnailImage: 'https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1518110925495-5fe2fda0442c?w=600']), rating: 4.4, reviewCount: 112, soldCount: 400 },
-  { name: 'Jaggery (Organic Gud)', slug: 'jaggery-organic-gud', categorySlug: 'grocery', price: 120, discountPrice: 99, stock: 200, weight: 1, unit: 'kg', description: 'Traditional sugarcane jaggery made without chemicals. Rich in iron and minerals. Natural sweetener.', thumbnailImage: 'https://images.unsplash.com/photo-1614859324543-5685f5657b6a?w=400', images: JSON.stringify(['https://images.unsplash.com/photo-1614859324543-5685f5657b6a?w=600']), isOrganic: true, isBestSeller: true, rating: 4.6, reviewCount: 178, soldCount: 600 },
+  { 
+    name: '7 AM Premium Gud Chai', 
+    slug: '7-am-premium-gud-chai', 
+    categorySlug: 'beverages', 
+    price: 350, 
+    discountPrice: 299, 
+    stock: 500, 
+    weight: 1, 
+    unit: 'kg', 
+    description: 'No Boiling. No Sugar. No Hassle. Simply add hot milk, and enjoy authentic Gud Chai. Made with Natural Gud. No Refined Sugar. Ready in 10 Seconds. Rich Tea Aroma. Easy to Prepare. Consistent Taste Every Cup. Saves Time & Labor. Ideal for Homes, Offices & Tea Stalls. Long Shelf Life. High Yield & Better Profit.', 
+    thumbnailImage: '/gud-chai.jpg', 
+    images: JSON.stringify(['/gud-chai.jpg']), 
+    isFeatured: true, 
+    isBestSeller: true, 
+    isNewArrival: true,
+    rating: 5.0, 
+    reviewCount: 42, 
+    soldCount: 150 
+  },
 ]
 
 async function main() {
   console.log('🌱 Starting seed...')
+
+  // Clean up old data
+  console.log('🧹 Cleaning old data...')
+  await prisma.orderItem.deleteMany()
+  await prisma.order.deleteMany()
+  await prisma.cartItem.deleteMany()
+  await prisma.cart.deleteMany()
+  await prisma.wishlist.deleteMany()
+  await prisma.review.deleteMany()
+  await prisma.product.deleteMany()
+  await prisma.category.deleteMany()
+  await prisma.user.deleteMany()
 
   // Create admin user
   const hashedPassword = await bcrypt.hash(process.env.ADMIN_PASSWORD || 'Admin@123456', 12)
