@@ -20,15 +20,15 @@ const productSchema = z.object({
   price: z.coerce.number().min(1, 'Price required'),
   discountPrice: z.coerce.number().optional(),
   stock: z.coerce.number().min(0),
-  lowStockAlert: z.coerce.number().min(1).default(10),
+  lowStockAlert: z.coerce.number().min(1),
   weight: z.coerce.number().optional(),
-  unit: z.string().default('kg'),
-  isFeatured: z.boolean().default(false),
-  isBestSeller: z.boolean().default(false),
-  isNewArrival: z.boolean().default(false),
-  isOrganic: z.boolean().default(false),
-  isSeasonal: z.boolean().default(false),
-  isActive: z.boolean().default(true),
+  unit: z.string(),
+  isFeatured: z.boolean(),
+  isBestSeller: z.boolean(),
+  isNewArrival: z.boolean(),
+  isOrganic: z.boolean(),
+  isSeasonal: z.boolean(),
+  isActive: z.boolean(),
 })
 
 type ProductFormData = z.infer<typeof productSchema>
@@ -51,6 +51,8 @@ export function ProductForm({ categories, initialData }: Props) {
     resolver: zodResolver(productSchema),
     defaultValues: {
       ...initialData,
+      unit: initialData?.unit || 'kg',
+      lowStockAlert: initialData?.lowStockAlert || 10,
       isFeatured: initialData?.isFeatured || false,
       isBestSeller: initialData?.isBestSeller || false,
       isNewArrival: initialData?.isNewArrival || false,
